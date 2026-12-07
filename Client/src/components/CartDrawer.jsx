@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { X, Plus, Minus, Trash2, ShoppingBag } from "lucide-react";
 import { useCart } from "../context/CartContext";
@@ -19,6 +20,7 @@ function CartDrawer() {
 
     const [pricing, setPricing] = useState(null);
 
+    // Fetch pricing
     useEffect(() => {
         getPricing()
             .then((data) => {
@@ -30,6 +32,37 @@ function CartDrawer() {
                 console.error("Pricing fetch error:", error);
             });
     }, []);
+
+    // Lock background scrolling while cart is open
+    useEffect(() => {
+        if (!isCartOpen) return;
+
+        const scrollY = window.scrollY;
+
+        const previousStyles = {
+            position: document.body.style.position,
+            top: document.body.style.top,
+            left: document.body.style.left,
+            right: document.body.style.right,
+            width: document.body.style.width,
+        };
+
+        document.body.style.position = "fixed";
+        document.body.style.top = `-${scrollY}px`;
+        document.body.style.left = "0";
+        document.body.style.right = "0";
+        document.body.style.width = "100%";
+
+        return () => {
+            document.body.style.position = previousStyles.position;
+            document.body.style.top = previousStyles.top;
+            document.body.style.left = previousStyles.left;
+            document.body.style.right = previousStyles.right;
+            document.body.style.width = previousStyles.width;
+
+            window.scrollTo(0, scrollY);
+        };
+    }, [isCartOpen]);
 
     if (!isCartOpen) return null;
 
@@ -49,7 +82,7 @@ function CartDrawer() {
     };
 
     return (
-        <div className="fixed inset-0 z-50">
+        <div className="fixed inset-0 z-50 overflow-hidden">
             {/* Overlay */}
             <div
                 onClick={closeCart}
@@ -61,10 +94,10 @@ function CartDrawer() {
                 role="dialog"
                 aria-modal="true"
                 aria-label="Shopping cart"
-                className="absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-white shadow-2xl"
+                className="absolute right-0 top-0 flex h-full w-full max-w-md flex-col overflow-hidden bg-white shadow-2xl"
             >
                 {/* Header */}
-                <div className="flex items-center justify-between border-b border-[#DCE3EB] p-5">
+                <div className="flex shrink-0 items-center justify-between border-b border-[#DCE3EB] p-5">
                     <div>
                         <h2 className="text-xl font-bold text-[#203653]">
                             Your Cart
@@ -85,7 +118,7 @@ function CartDrawer() {
                 </div>
 
                 {/* Cart Items */}
-                <div className="flex-1 overflow-y-auto p-5">
+                <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-5">
                     {cartItems.length === 0 ? (
                         <div className="flex h-full flex-col items-center justify-center text-center">
                             <ShoppingBag
@@ -196,7 +229,7 @@ function CartDrawer() {
 
                 {/* Footer */}
                 {cartItems.length > 0 && (
-                    <div className="border-t border-[#DCE3EB] bg-white p-5">
+                    <div className="shrink-0 border-t border-[#DCE3EB] bg-white p-5">
                         <div className="mb-4 space-y-3">
 
                             {/* Subtotal */}
