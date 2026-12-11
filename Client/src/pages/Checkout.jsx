@@ -21,6 +21,7 @@ const EMAIL_STORAGE_KEY = "bahria-customer-email";
 const emptyAddress = {
     label: "Home",
     name: "",
+    email: "",
     phone: "",
     city: "",
     address: "",
@@ -66,7 +67,16 @@ function Checkout() {
     const [savedAddresses, setSavedAddresses] = useState(() => {
         try {
             const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-            return Array.isArray(saved) ? saved : [];
+            const oldEmail = localStorage.getItem(EMAIL_STORAGE_KEY) || "";
+            const addresses = Array.isArray(saved)
+                ? saved.map((address) => ({
+                    ...address,
+                    email: address.email || oldEmail,
+                }))
+                : [];
+
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(addresses));
+            return addresses;
         } catch {
             return [];
         }
@@ -77,30 +87,6 @@ function Checkout() {
     const [form, setForm] = useState(emptyAddress);
 
     const [phoneError, setPhoneError] = useState("");
-    const [emailError, setEmailError] = useState("");
-
-    const [email, setEmail] = useState(() => {
-        try {
-            return localStorage.getItem(EMAIL_STORAGE_KEY) || "";
-        } catch {
-            return "";
-        }
-    });
-
-    useEffect(() => {
-        try {
-            if (email.trim()) {
-                localStorage.setItem(
-                    EMAIL_STORAGE_KEY,
-                    email.trim()
-                );
-            } else {
-                localStorage.removeItem(EMAIL_STORAGE_KEY);
-            }
-        } catch (error) {
-            console.error("Email storage error:", error);
-        }
-    }, [email]);
 
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [checkoutError, setCheckoutError] = useState("");
@@ -130,6 +116,12 @@ function Checkout() {
         e.preventDefault();
 
         const normalizedPhone = normalizePhone(form.phone);
+        const normalizedEmail = form.email.trim().toLowerCase();
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+            setCheckoutError("Please enter a valid email address.");
+            return;
+        }
 
         if (!normalizedPhone) {
             setPhoneError("Enter a valid Pakistani mobile number.");
@@ -162,6 +154,7 @@ function Checkout() {
         const newAddress = {
             ...form,
             name: form.name.trim(),
+            email: normalizedEmail,
             phone: normalizedPhone,
             city: form.city.trim(),
             address: form.address.trim(),
@@ -207,12 +200,11 @@ function Checkout() {
             return;
         }
 
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-            setEmailError("Please enter a valid email address.");
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(activeAddress.email || "")) {
+            setCheckoutError("Please add a valid email address to this delivery address.");
             return;
         }
 
-        setEmailError("");
         setCheckoutError("");
         setIsSubmitting(true);
 
@@ -220,7 +212,7 @@ function Checkout() {
             const orderData = {
                 customer: {
                     name: activeAddress.name,
-                    email: email.trim().toLowerCase(),
+                    email: activeAddress.email.trim().toLowerCase(),
                     phone: activeAddress.phone,
                     city: activeAddress.city,
                     address: activeAddress.address,
@@ -716,6 +708,10 @@ function Checkout() {
                                                 </p>
 
                                                 <p className="mt-1 text-xs text-slate-500">
+                                                    {address.email}
+                                                </p>
+
+                                                <p className="mt-1 text-xs text-slate-500">
                                                     {address.phone}
                                                 </p>
 
@@ -819,6 +815,30 @@ function Checkout() {
                                             placeholder="Enter your full name"
                                             className={inputClass}
                                         />
+
+                                    </div>
+
+                                    {/* Email */}
+                                    <div>
+
+                                        <label className="mb-2 block text-sm font-bold">
+                                            Email Address
+                                        </label>
+
+                                        <input
+                                            required
+                                            type="email"
+                                            autoComplete="email"
+                                            name="email"
+                                            value={form.email}
+                                            onChange={handleChange}
+                                            placeholder="Enter your email address"
+                                            className={inputClass}
+                                        />
+
+                                        <p className="mt-2 text-xs text-slate-400">
+                                            Your order confirmation will be sent to this email.
+                                        </p>
 
                                     </div>
 
@@ -1075,38 +1095,6 @@ function Checkout() {
 
                                 </div>
                             )}
-
-                            {/* Customer Email */}
-                            <div className="mt-5">
-
-                                <label className="mb-2 block text-sm font-bold">
-                                    Email Address
-                                </label>
-
-                                <input
-                                    type="email"
-                                    required
-                                    autoComplete="email"
-                                    value={email}
-                                    onChange={(e) => {
-                                        setEmail(e.target.value);
-                                        setEmailError("");
-                                    }}
-                                    placeholder="Enter your email address"
-                                    className={inputClass}
-                                />
-
-                                {emailError && (
-                                    <p className="mt-2 text-xs font-semibold text-red-500">
-                                        {emailError}
-                                    </p>
-                                )}
-
-                                <p className="mt-2 text-xs text-slate-400">
-                                    Your order confirmation will be sent to this email.
-                                </p>
-
-                            </div>
 
                             {/* Checkout Error */}
                             {checkoutError && (
