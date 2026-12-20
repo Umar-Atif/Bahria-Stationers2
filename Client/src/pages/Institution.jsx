@@ -1,5 +1,5 @@
 import { useParams, Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, BookOpen, GraduationCap, School } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, GraduationCap, School, Sparkles } from "lucide-react";
 import institutions from "../data/institutions";
 import classes from "../data/classes";
 
@@ -49,11 +49,11 @@ function Institution() {
             <div className="mx-auto max-w-7xl px-5 py-8 sm:py-10 lg:px-8">
                 {/* Breadcrumb */}
                 <Link
-                    to="/institutions"
+                    to="/"
                     className="inline-flex items-center gap-2 text-sm font-medium text-[#64748B] transition hover:text-[#203653]"
                 >
                     <ArrowLeft size={17} />
-                    Back to institutions
+                    Back to home
                 </Link>
 
                 {/* Institution hero */}
@@ -169,24 +169,38 @@ function Institution() {
                     )}
                 </section>
 
-                {/* Bottom note */}
-                <section className="rounded-2xl border border-[#DCE3EB] bg-white p-6 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-8">
-                    <div>
-                        <h2 className="font-serif text-xl font-bold">
-                            Ready to get started?
-                        </h2>
-                        <p className="mt-2 text-sm leading-6 text-[#64748B]">
-                            Choose your class and find the essentials for your studies.
-                        </p>
-                    </div>
+                {/* Bottom CTA */}
+                <section className="pb-6 sm:pb-10">
+                    <div className="relative overflow-hidden rounded-3xl bg-[#203653] px-6 py-10 sm:px-10 sm:py-12">
+                        <div className="pointer-events-none absolute -right-20 -top-32 h-80 w-80 rounded-full border-[45px] border-white/5" />
+                        <div className="pointer-events-none absolute -bottom-32 right-40 h-64 w-64 rounded-full bg-[#58765D]/20 blur-3xl" />
 
-                    <Link
-                        to="/stationery"
-                        className="mt-5 inline-flex w-fit shrink-0 items-center gap-2 rounded-xl border border-[#D5DDE7] bg-[#F5F7FA] px-5 py-3 text-sm font-semibold text-[#203653] transition hover:border-[#203653] hover:bg-[#E7ECF2] sm:mt-0"
-                    >
-                        Browse stationery
-                        <ArrowRight size={16} />
-                    </Link>
+                        <div className="relative flex flex-col justify-between gap-8 sm:flex-row sm:items-center">
+                            <div className="max-w-xl">
+                                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#B8CDB9]">
+                                    <Sparkles size={15} />
+                                    Bahria Stationers
+                                </div>
+
+                                <h2 className="mt-4 font-serif text-3xl font-bold text-white sm:text-4xl">
+                                    Need Everyday Stationery Too?
+                                </h2>
+
+                                <p className="mt-3 text-sm leading-7 text-white/65">
+                                    Pair your class booklist with pens, notebooks,
+                                    art supplies, and daily essentials in one order.
+                                </p>
+                            </div>
+
+                            <Link
+                                to="/stationery"
+                                className="inline-flex w-fit shrink-0 items-center gap-3 rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-[#203653] transition hover:-translate-y-1 hover:bg-[#EAF0EB]"
+                            >
+                                Browse Stationery
+                                <ArrowRight size={18} />
+                            </Link>
+                        </div>
+                    </div>
                 </section>
             </div>
         </main>

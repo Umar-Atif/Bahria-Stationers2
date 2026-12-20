@@ -1,16 +1,17 @@
-
+const helmet = require("helmet");
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
 
+const pricing = require("./config/pricing");
 const connectDB = require("./config/db");
 
 const checkoutRoutes = require("./routes/checkoutRoutes");
 const orderSlipRoutes = require("./routes/orderSlipRoutes");
 
-const pricing = require("./config/pricing");
-
 const app = express();
+
+app.use(helmet());
 
 app.use(cors({
     origin: process.env.CLIENT_URL || "*",

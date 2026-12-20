@@ -11,3 +11,13 @@ body {
   background-color: #F5F7FA;
   color: #203653;
 } */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
