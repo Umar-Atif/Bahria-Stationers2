@@ -1,3 +1,4 @@
+const path = require("path");
 const helmet = require("helmet");
 const express = require("express");
 const cors = require("cors");
@@ -11,14 +12,23 @@ const orderSlipRoutes = require("./routes/orderSlipRoutes");
 
 const app = express();
 
+// Security middleware
 app.use(helmet());
 
-app.use(cors({
-    origin: process.env.CLIENT_URL || "*",
-}));
+// CORS configuration
+app.use(
+    cors({
+        origin: process.env.CLIENT_URL || "*",
+    })
+);
 
+// Body parser
 app.use(express.json());
 
+// Serve static files from backend/public
+app.use(express.static(path.join(__dirname, "public")));
+
+// Health check route
 app.get("/", (req, res) => {
     res.json({
         success: true,
@@ -26,7 +36,7 @@ app.get("/", (req, res) => {
     });
 });
 
-// Database middleware BEFORE API routes
+// Database middleware
 app.use(async (req, res, next) => {
     try {
         await connectDB();
@@ -41,6 +51,7 @@ app.use(async (req, res, next) => {
     }
 });
 
+// Pricing route
 app.get("/api/pricing", (req, res) => {
     res.json({
         success: true,
@@ -51,6 +62,7 @@ app.get("/api/pricing", (req, res) => {
     });
 });
 
+// API routes
 app.use("/api/checkout", checkoutRoutes);
 app.use("/api/orders", orderSlipRoutes);
 

@@ -1,14 +1,35 @@
+
 const crypto = require("crypto");
+
+const getSecret = () => {
+    const secret = process.env.ORDER_SLIP_SECRET;
+
+    if (!secret) {
+        throw new Error("ORDER_SLIP_SECRET is missing in environment variables.");
+    }
+
+    return secret;
+};
 
 const createSlipToken = (orderNumber, expires) => {
     return crypto
-        .createHmac("sha256", process.env.ORDER_SLIP_SECRET)
+        .createHmac("sha256", getSecret())
         .update(`${orderNumber}:${expires}`)
         .digest("hex");
 };
 
 const verifySlipToken = (orderNumber, expires, token) => {
-    if (!expires || !token || Number(expires) < Date.now()) {
+    if (
+        !orderNumber ||
+        !expires ||
+        !token ||
+        !/^\d+$/.test(String(expires)) ||
+        !/^[a-f0-9]{64}$/i.test(token)
+    ) {
+        return false;
+    }
+
+    if (Number(expires) < Date.now()) {
         return false;
     }
 
@@ -17,11 +38,10 @@ const verifySlipToken = (orderNumber, expires, token) => {
     const tokenBuffer = Buffer.from(token, "hex");
     const expectedBuffer = Buffer.from(expectedToken, "hex");
 
-    if (tokenBuffer.length !== expectedBuffer.length) {
-        return false;
-    }
-
     return crypto.timingSafeEqual(tokenBuffer, expectedBuffer);
 };
 
-module.exports = { createSlipToken, verifySlipToken };
+module.exports = {
+    createSlipToken,
+    verifySlipToken
+};

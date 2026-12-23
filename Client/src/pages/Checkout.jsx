@@ -47,6 +47,26 @@ function formatPrice(amount) {
     return Number(amount || 0).toLocaleString("en-PK");
 }
 
+const getClassName = (id, type) => {
+    if (type !== "book") return null;
+
+    const bookId = Number(id);
+
+    if (bookId >= 201 && bookId <= 250) return "Montessori Beginners";
+    if (bookId >= 251 && bookId <= 300) return "Montessori Advanced";
+    if (bookId >= 301 && bookId <= 350) return "Class Prep";
+    if (bookId >= 351 && bookId <= 400) return "Class 1";
+    if (bookId >= 401 && bookId <= 450) return "Class 2";
+    if (bookId >= 451 && bookId <= 500) return "Class 3";
+    if (bookId >= 501 && bookId <= 550) return "Class 4";
+    if (bookId >= 551 && bookId <= 600) return "Class 5";
+    if (bookId >= 601 && bookId <= 650) return "Class 6";
+    if (bookId >= 651 && bookId <= 700) return "Class 7";
+    if (bookId >= 701 && bookId <= 750) return "Class 8";
+
+    return "Other Class";
+};
+
 function Checkout() {
     const { cartItems, clearCart } = useCart();
 
@@ -83,7 +103,7 @@ function Checkout() {
     });
 
     const [selectedAddress, setSelectedAddress] = useState(null);
-    const [showForm, setShowForm] = useState(true);
+    const [showForm, setShowForm] = useState(false);
     const [form, setForm] = useState(emptyAddress);
 
     const [phoneError, setPhoneError] = useState("");
@@ -192,7 +212,16 @@ function Checkout() {
 
     const handlePlaceOrder = async () => {
         if (!activeAddress) {
-            setCheckoutError("Please select a delivery address.");
+            setCheckoutError(
+                "Please select an address first or add a new address to continue."
+            );
+            return;
+        }
+
+        if (!cartItems.length) {
+            setCheckoutError(
+                "Your cart is empty. Please add some items to your cart before proceeding."
+            );
             return;
         }
 
@@ -988,7 +1017,7 @@ function Checkout() {
                                             className="flex gap-3 py-4 first:pt-0"
                                         >
 
-                                            <div className="h-[68px] w-[68px] shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-[#F5F7FA]">
+                                            <div className="h-[68px] w-[68px] shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-[#EAF1F7]">
 
                                                 {item.image ? (
                                                     <img
@@ -1009,6 +1038,12 @@ function Checkout() {
                                                 <p className="text-sm font-bold">
                                                     {item.name}
                                                 </p>
+                                                
+                                                {(item.className || getClassName(item.id, item.type)) && (
+                                                    <p className="mt-0.5 text-xs font-semibold text-[#58765D]">
+                                                        {item.className || getClassName(item.id, item.type)}
+                                                    </p>
+                                                )}
 
                                                 <p className="mt-1 text-xs text-slate-500">
                                                     Quantity: {item.quantity}
@@ -1108,8 +1143,8 @@ function Checkout() {
                                 type="button"
                                 onClick={handlePlaceOrder}
                                 disabled={
-                                    !activeAddress ||
-                                    cartItems.length === 0 ||
+                                    // !activeAddress ||                       
+                                    // cartItems.length === 0 ||
                                     !pricing ||
                                     isSubmitting
                                 }

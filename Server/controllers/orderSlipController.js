@@ -41,7 +41,7 @@ const generateOrderSlip = async (req, res) => {
                 ? `<br><small>${escapeHTML(item.className)}</small>`
                 : ""}
                 </td>
-                <td>${formatPrice(item.price)}</td>
+                <td>Rs. ${formatPrice(item.price)}</td>
                 <td>${item.quantity}</td>
                 <td>Rs. ${formatPrice(item.itemTotal)}</td>
             </tr>
@@ -60,7 +60,11 @@ const generateOrderSlip = async (req, res) => {
             ? new Date(order.createdAt).toLocaleString("en-PK")
             : "Not available";
 
-        res.set("Cache-Control", "no-store");
+        res.set({
+            "Cache-Control": "no-store, no-cache, must-revalidate, private",
+            "X-Content-Type-Options": "nosniff",
+            "Referrer-Policy": "no-referrer",
+        });
 
         return res.send(`
             <!DOCTYPE html>
@@ -71,7 +75,12 @@ const generateOrderSlip = async (req, res) => {
                 <title>Order Slip - ${escapeHTML(order.orderNumber)}</title>
 
                 <style>
-                    * { box-sizing: border-box; }
+                    .hide-actions .actions {
+                        display: none !important;
+                    }
+                    * {
+                        box-sizing: border-box;
+                    }
 
                     body {
                         margin: 0;
@@ -96,7 +105,9 @@ const generateOrderSlip = async (req, res) => {
                         padding-bottom: 20px;
                     }
 
-                    h1 { margin: 0 0 8px; }
+                    h1 {
+                        margin: 0 0 8px;
+                    }
 
                     .details {
                         display: grid;
@@ -108,6 +119,7 @@ const generateOrderSlip = async (req, res) => {
                     .details p {
                         margin: 7px 0;
                         line-height: 1.5;
+                        overflow-wrap: anywhere;
                     }
 
                     table {
@@ -120,9 +132,12 @@ const generateOrderSlip = async (req, res) => {
                         padding: 12px 8px;
                         border-bottom: 1px solid #e5eaf0;
                         text-align: left;
+                        overflow-wrap: anywhere;
                     }
 
-                    th { background: #f5f7fa; }
+                    th {
+                        background: #f5f7fa;
+                    }
 
                     .pricing {
                         max-width: 350px;
@@ -160,21 +175,142 @@ const generateOrderSlip = async (req, res) => {
                     }
 
                     @media (max-width: 550px) {
-                        .slip { padding: 18px; }
-                        .details { grid-template-columns: 1fr; }
-                        table { font-size: 12px; }
-                        th, td { padding: 8px 4px; }
+                        .slip {
+                            padding: 18px;
+                        }
+
+                        .details {
+                            grid-template-columns: 1fr;
+                        }
+
+                        table {
+                            font-size: 12px;
+                        }
+
+                        th, td {
+                            padding: 8px 4px;
+                        }
                     }
 
                     @media print {
-                        body { padding: 0; background: white; }
-                        .slip {
-                            max-width: 100%;
-                            border: none;
-                            border-radius: 0;
-                            padding: 15px;
+                        @page {
+                            size: A4 portrait;
+                            margin: 7mm;
                         }
-                        .actions { display: none; }
+
+                        html,
+                        body {
+                            width: 100%;
+                            margin: 0 !important;
+                            padding: 0 !important;
+                            background: white !important;
+                        }
+
+                        body {
+                            -webkit-print-color-adjust: exact;
+                            print-color-adjust: exact;
+                        }
+
+                        .slip {
+                            width: 100% !important;
+                            max-width: none !important;
+                            margin: 0 !important;
+                            padding: 5mm !important;
+                            border: none !important;
+                            border-radius: 0 !important;
+                            box-shadow: none !important;
+                            transform: none !important;
+                        }
+
+                        .header {
+                            padding-bottom: 8px !important;
+                        }
+
+                        .header h1 {
+                            font-size: 19px !important;
+                        }
+
+                        .header p {
+                            margin: 5px 0 !important;
+                            font-size: 10px !important;
+                        }
+
+                        .header h2 {
+                            margin: 5px 0 !important;
+                            font-size: 15px !important;
+                        }
+
+                        .details {
+                            gap: 12px !important;
+                            margin: 12px 0 !important;
+                            font-size: 9px !important;
+                        }
+
+                        .details h3,
+                        body h3 {
+                            margin: 5px 0 !important;
+                            font-size: 11px !important;
+                        }
+
+                        .details p {
+                            margin: 3px 0 !important;
+                            line-height: 1.3 !important;
+                        }
+
+                        table {
+                            margin-top: 8px !important;
+                            font-size: 9px !important;
+                            table-layout: fixed;
+                        }
+
+                        th,
+                        td {
+                            padding: 5px 4px !important;
+                        }
+
+                        th:nth-child(1),
+                        td:nth-child(1) {
+                            width: 6%;
+                        }
+
+                        th:nth-child(2),
+                        td:nth-child(2) {
+                            width: 40%;
+                        }
+
+                        th:nth-child(3),
+                        td:nth-child(3) {
+                            width: 19%;
+                        }
+
+                        th:nth-child(4),
+                        td:nth-child(4) {
+                            width: 10%;
+                        }
+
+                        th:nth-child(5),
+                        td:nth-child(5) {
+                            width: 25%;
+                        }
+
+                        .pricing {
+                            margin-top: 10px !important;
+                            font-size: 10px !important;
+                        }
+
+                        .price-row {
+                            padding: 4px 0 !important;
+                        }
+
+                        .grand-total {
+                            margin-top: 5px !important;
+                            padding-top: 8px !important;
+                            font-size: 14px !important;
+                        }
+
+                        .actions {
+                            display: none !important;
+                        }
                     }
                 </style>
             </head>
@@ -215,6 +351,7 @@ const generateOrderSlip = async (req, res) => {
                                 <th>Total</th>
                             </tr>
                         </thead>
+
                         <tbody>
                             ${itemsHTML}
                         </tbody>
@@ -240,11 +377,13 @@ const generateOrderSlip = async (req, res) => {
                     </section>
 
                     <div class="actions">
-                        <button onclick="window.print()">
-                            Print / Save as PDF
+                        <button type="button" id="downloadSlipBtn">
+                            Download Slip
                         </button>
                     </div>
                 </main>
+                <script src="/js/html2canvas.min.js" defer></script>
+                <script src="/js/orderSlip.js" defer></script>
             </body>
             </html>
         `);

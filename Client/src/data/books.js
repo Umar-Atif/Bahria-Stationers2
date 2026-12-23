@@ -1,23 +1,25 @@
 // Montessori Beginners
 import MBIsl from "../assets/books/MB-Islamiat.webp";
 import MBGK from "../assets/books/MB-GK.webp";
+import MBEnglish from "../assets/books/MB-English.webp";
 import MBUrdu from "../assets/books/MB-Urdu.webp";
 import MBOxford from "../assets/books/MB-Oxford.webp";
-import MBUrdu2 from "../assets/books/MB-Urdu2.webp";
-import MBEnglish from "../assets/books/MB-English.webp";
-import MBMaths from "../assets/books/MB-Maths.webp";
-import MBEnglish2 from "../assets/books/MB-English2.webp";
+import MBSet from "../assets/books/MB-Set.webp";
+// import MBUrdu2 from "../assets/books/MB-Urdu2.webp";
+// import MBMaths from "../assets/books/MB-Maths.webp";
+// import MBEnglish2 from "../assets/books/MB-English2.webp";
 
 // Montessori Advanced
 import MAIsl from "../assets/books/MA-Islamiat.webp";
 import MAGK from "../assets/books/MA-GK.webp";
 import MAOxford from "../assets/books/MA-Oxford.webp";
-import MAEnglish1 from "../assets/books/MA-English1.webp";
-import MAEnglish2 from "../assets/books/MA-English2.webp";
-import MAMaths1 from "../assets/books/MA-Maths1.webp";
-import MAMaths2 from "../assets/books/MA-Maths2.webp";
-import MAUrdu1 from "../assets/books/MA-Urdu1.webp";
-import MAUrdu2 from "../assets/books/MA-Urdu2.webp";
+import MASet from "../assets/books/MA-Set.webp";
+// import MAEnglish1 from "../assets/books/MA-English1.webp";
+// import MAEnglish2 from "../assets/books/MA-English2.webp";
+// import MAMaths1 from "../assets/books/MA-Maths1.webp";
+// import MAMaths2 from "../assets/books/MA-Maths2.webp";
+// import MAUrdu1 from "../assets/books/MA-Urdu1.webp";
+// import MAUrdu2 from "../assets/books/MA-Urdu2.webp";
 
 // Prep
 import CPIsl from "../assets/books/CP-Islamiat.webp";
@@ -171,7 +173,7 @@ const books = [
         institutionId: 1,
         classId: 1,
         name: "Oxford Reading Tree – Who Is It? (Pre-Primary)",
-        price: 500,
+        price: 1940,
         image: MBOxford,
         description: 'This book features a vibrant yellow cover with playful red title typography and a distinct "Oxford Reading Tree" branch logo in the top-left corner. The illustration shows three children in a grassy area pointing at a large, mysterious animal shadow, creating an engaging and curious cover design.',
     },
@@ -179,29 +181,38 @@ const books = [
         id: 206,
         institutionId: 1,
         classId: 1,
-        name: "Urdu Amli Kitab",
-        price: 500,
-        image: MBUrdu2,
-        description: 'This booklet features a lively cover showcasing two cheerful cartoon children in an outdoor park setting beneath a yellow Bahria College emblem. The bottom includes a soft pink section with a student detail label and the words "Bahria College" (بحریہ کالج) in Urdu script.',
+        name: "Workbooks for Beginners (Set of 3 Books)",
+        price: 1800,
+        image: MBSet,
+        description: "This educational workbook set features three beautifully designed covers with colorful green, blue, and pink backgrounds, decorated with leafy patterns and playful illustrations. The set includes an English Workbook with alphabet letters, a Maths Workbook featuring numbers, and an Urdu Workbook displaying Urdu alphabets. Each cover showcases cheerful cartoon illustrations of two children playing together, colorful educational elements, and dedicated spaces for students' names, classes, and sections. Published by Bahria College, these workbooks are designed for Montessori beginners, creating a fun and engaging learning experience.",
     },
-    {
-        id: 207,
-        institutionId: 1,
-        classId: 1,
-        name: "Maths Workbook",
-        price: 500,
-        image: MBMaths,
-        description: 'This workbook features a colorful outdoor-themed cover with a yellow Bahria College emblem and "MATHS WORKBOOK" printed in bold purple. It displays cheerful cartoon children alongside circular number badges (1, 2, 3) and includes a white name and class label section at the bottom over a light green base.',
-    },
-    {
-        id: 208,
-        institutionId: 1,
-        classId: 1,
-        name: "English Workbook",
-        price: 500,
-        image: MBEnglish2,
-        description: 'This workbook features a colorful park-scene cover with a yellow Bahria College emblem at the top and "ENGLISH WORKBOOK" printed in bold letters. It includes cheerful cartoon characters, circular alphabet badges (A, B, C), and a white student detail label above the text "Bahria College Islamabad".',
-    },
+    // {
+    //     id: 206,
+    //     institutionId: 1,
+    //     classId: 1,
+    //     name: "Urdu Amli Kitab",
+    //     price: 500,
+    //     image: MBUrdu2,
+    //     description: 'This booklet features a lively cover showcasing two cheerful cartoon children in an outdoor park setting beneath a yellow Bahria College emblem. The bottom includes a soft pink section with a student detail label and the words "Bahria College" (بحریہ کالج) in Urdu script.',
+    // },
+    // {
+    //     id: 207,
+    //     institutionId: 1,
+    //     classId: 1,
+    //     name: "Maths Workbook",
+    //     price: 500,
+    //     image: MBMaths,
+    //     description: 'This workbook features a colorful outdoor-themed cover with a yellow Bahria College emblem and "MATHS WORKBOOK" printed in bold purple. It displays cheerful cartoon children alongside circular number badges (1, 2, 3) and includes a white name and class label section at the bottom over a light green base.',
+    // },
+    // {
+    //     id: 208,
+    //     institutionId: 1,
+    //     classId: 1,
+    //     name: "English Workbook",
+    //     price: 500,
+    //     image: MBEnglish2,
+    //     description: 'This workbook features a colorful park-scene cover with a yellow Bahria College emblem at the top and "ENGLISH WORKBOOK" printed in bold letters. It includes cheerful cartoon characters, circular alphabet badges (A, B, C), and a white student detail label above the text "Bahria College Islamabad".',
+    // },
 
     // Montessori Advanced
     {
@@ -236,56 +247,65 @@ const books = [
         id: 254,
         institutionId: 1,
         classId: 2,
-        name: "English Book-I",
-        price: 500,
-        image: MAEnglish1,
-        description: 'This book features a bright red cover with a prominent white Bahria College emblem at the top and "ENGLISH BOOK-I" printed inside a clean white banner. Below it sits a large white rounded label box with red lines for student name, class, and section details, giving it a neat and organized look.',
+        name: "Workbooks for Advance (Set of 6 Books)",
+        price: 2850,
+        image: MASet,
+        description: 'This collection features six beautifully designed subject books for Bahria College Montessori Advance students. The set includes English Book-I and Book-II in vibrant red covers, Maths Book-I and Book-II in elegant purple covers, and Urdu Book-I and Book-II in refreshing green covers. Each book displays the official Bahria College emblem, a clearly labelled subject title, and dedicated spaces for students to write their name, class, and section, giving the collection a neat and uniform academic appearance.',
     },
-    {
-        id: 255,
-        institutionId: 1,
-        classId: 2,
-        name: "English Book-II",
-        price: 500,
-        image: MAEnglish2,
-        description: 'This book features a bright red cover with a prominent white Bahria College emblem at the top and "ENGLISH BOOK-II" printed inside a clean white pill-shaped banner. Below it sits a large white rounded label box with red lines for student name, class, and section details, giving it a neat and organized look.',
-    },
-    {
-        id: 256,
-        institutionId: 1,
-        classId: 2,
-        name: "Maths Book-I",
-        price: 500,
-        image: MAMaths1,
-        description: 'This book features a vibrant purple-magenta cover with a prominent white Bahria College emblem at the top and "MATHS BOOK-I" printed inside a clean white banner. Below it sits a large white rounded label box with purple lines for student name, class, and section details, giving it a neat and organized look.',
-    },
-    {
-        id: 257,
-        institutionId: 1,
-        classId: 2,
-        name: "Maths Book-II",
-        price: 500,
-        image: MAMaths2,
-        description: 'This book features a vibrant purple-magenta cover with a prominent white Bahria College emblem at the top and "MATHS BOOK-II" printed inside a clean white banner. Below it sits a large white rounded label box with purple lines for student name, class, and section details, giving it a neat and organized look.',
-    },
-    {
-        id: 258,
-        institutionId: 1,
-        classId: 2,
-        name: "Urdu Book (Hissa Awal)",
-        price: 500,
-        image: MAUrdu1,
-        description: 'This book features a vibrant green cover with a prominent white Bahria College emblem at the top and "اُردو (حصہ اول)" printed inside a clean white pill-shaped banner. Below it sits a large white rounded label box with green lines for student name, class, and section details in Urdu, giving it a neat and organized look.',
-    },
-    {
-        id: 259,
-        institutionId: 1,
-        classId: 2,
-        name: "Urdu Book (Hissa Doem)",
-        price: 500,
-        image: MAUrdu2,
-        description: 'This book features a vibrant green cover with a prominent white Bahria College emblem at the top and "اُردو (حصہ دوم)" printed inside a clean white pill-shaped banner. Below it sits a large white rounded label box with green lines for student name, class, and section details in Urdu, giving it a neat and organized look.',
-    },
+    // {
+    //     id: 254,
+    //     institutionId: 1,
+    //     classId: 2,
+    //     name: "English Book-I",
+    //     price: 500,
+    //     image: MAEnglish1,
+    //     description: 'This book features a bright red cover with a prominent white Bahria College emblem at the top and "ENGLISH BOOK-I" printed inside a clean white banner. Below it sits a large white rounded label box with red lines for student name, class, and section details, giving it a neat and organized look.',
+    // },
+    // {
+    //     id: 255,
+    //     institutionId: 1,
+    //     classId: 2,
+    //     name: "English Book-II",
+    //     price: 500,
+    //     image: MAEnglish2,
+    //     description: 'This book features a bright red cover with a prominent white Bahria College emblem at the top and "ENGLISH BOOK-II" printed inside a clean white pill-shaped banner. Below it sits a large white rounded label box with red lines for student name, class, and section details, giving it a neat and organized look.',
+    // },
+    // {
+    //     id: 256,
+    //     institutionId: 1,
+    //     classId: 2,
+    //     name: "Maths Book-I",
+    //     price: 500,
+    //     image: MAMaths1,
+    //     description: 'This book features a vibrant purple-magenta cover with a prominent white Bahria College emblem at the top and "MATHS BOOK-I" printed inside a clean white banner. Below it sits a large white rounded label box with purple lines for student name, class, and section details, giving it a neat and organized look.',
+    // },
+    // {
+    //     id: 257,
+    //     institutionId: 1,
+    //     classId: 2,
+    //     name: "Maths Book-II",
+    //     price: 500,
+    //     image: MAMaths2,
+    //     description: 'This book features a vibrant purple-magenta cover with a prominent white Bahria College emblem at the top and "MATHS BOOK-II" printed inside a clean white banner. Below it sits a large white rounded label box with purple lines for student name, class, and section details, giving it a neat and organized look.',
+    // },
+    // {
+    //     id: 258,
+    //     institutionId: 1,
+    //     classId: 2,
+    //     name: "Urdu Book (Hissa Awal)",
+    //     price: 500,
+    //     image: MAUrdu1,
+    //     description: 'This book features a vibrant green cover with a prominent white Bahria College emblem at the top and "اُردو (حصہ اول)" printed inside a clean white pill-shaped banner. Below it sits a large white rounded label box with green lines for student name, class, and section details in Urdu, giving it a neat and organized look.',
+    // },
+    // {
+    //     id: 259,
+    //     institutionId: 1,
+    //     classId: 2,
+    //     name: "Urdu Book (Hissa Doem)",
+    //     price: 500,
+    //     image: MAUrdu2,
+    //     description: 'This book features a vibrant green cover with a prominent white Bahria College emblem at the top and "اُردو (حصہ دوم)" printed inside a clean white pill-shaped banner. Below it sits a large white rounded label box with green lines for student name, class, and section details in Urdu, giving it a neat and organized look.',
+    // },
 
     // Prep
     {
