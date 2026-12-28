@@ -188,13 +188,21 @@ const copies = [
     {
         id: 107,
         institutionId: 1,
+        name: "Super General – 120 Pages",
+        price: 500,
+        image: "",
+        description: ""
+    },
+    {
+        id: 108,
+        institutionId: 1,
         name: "Graph Book",
         price: 60,
         image: graphBook,
         description: "A classic Bahria College Graph Book featuring a minimalist cream cover with elegant purple typography and a subtle horizontal-line design. Includes dedicated spaces for student information."
     },
     {
-        id: 108,
+        id: 109,
         institutionId: 1,
         name: "Sketch Book – Cityscape Edition",
         price: 200,
@@ -202,7 +210,7 @@ const copies = [
         description: "A sketch book featuring a vibrant illustrated cityscape cover with modern buildings, trees, a bridge, and a colorful sunset-inspired background. Designed for students and everyday sketching activities."
     },
     {
-        id: 109,
+        id: 110,
         institutionId: 1,
         name: "Sketch Book – Creativity Edition",
         price: 200,
@@ -210,7 +218,7 @@ const copies = [
         description: "A creative sketch book featuring an artistic cover design with drawing tools, colored pencils, and an illustrated artwork. Its spiral-bound format makes it convenient for sketching and everyday creative activities."
     },
     {
-        id: 110,
+        id: 111,
         institutionId: 1,
         name: "Sketch Book – Nature Edition",
         price: 200,
@@ -218,7 +226,7 @@ const copies = [
         description: "A beautifully illustrated Bahria College Sketch Book featuring a colorful nature-inspired cover design. It includes a spiral-bound format, graph-style page pattern, and dedicated spaces for student details."
     },
     {
-        id: 111,
+        id: 112,
         institutionId: 1,
         name: "Iqbal Badge",
         price: 60,
@@ -226,7 +234,7 @@ const copies = [
         description: 'A stylish glossy orange-red circular Bahria College badge featuring the iconic purple and golden college emblem. It displays the motivational slogan "KNOWLEDGE IS POWER" along with "IQBAL" lettering, representing wisdom, education, and inspiration.'
     },
     {
-        id: 112,
+        id: 113,
         institutionId: 1,
         name: "Jinnah Badge",
         price: 60,
@@ -234,7 +242,7 @@ const copies = [
         description: 'A premium circular green Bahria College badge featuring the official college emblem in purple and gold. It displays the motivational slogan "AIM HIGH" with "JINNAH" prominently printed along the bottom.'
     },
     {
-        id: 113,
+        id: 114,
         institutionId: 1,
         name: "Liaquat Badge",
         price: 60,
@@ -242,7 +250,7 @@ const copies = [
         description: 'A vibrant purple circular Bahria College badge featuring a detailed golden college emblem. The design showcases the motivational slogan "UNITY IS STRENGTH" with "LIAQUAT" prominently displayed along the bottom.'
     },
     {
-        id: 114,
+        id: 115,
         institutionId: 1,
         name: "Sir Syed Badge",
         price: 60,
@@ -250,7 +258,7 @@ const copies = [
         description: 'A glossy royal-blue circular Bahria College badge featuring the golden college emblem, the motivational slogan "KNOWLEDGE IS POWER" and "SIR SYED" lettering.'
     },
     {
-        id: 115,
+        id: 116,
         institutionId: 1,
         name: "Tipu Badge",
         price: 60,
@@ -258,7 +266,7 @@ const copies = [
         description: 'A glossy brown circular Bahria College badge featuring the iconic purple and golden college emblem, the motivational slogan "CHARACTER IS DESTINY" and "TIPU" lettering.'
     },
     {
-        id: 116,
+        id: 117,
         institutionId: 1,
         name: "Zafar Badge",
         price: 60,
